@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Exact minimum CNF size and literal count of the block function OR_r AND_i x_{r,i}: ∏ m_r clauses of width k",
+  "claim": "For block sizes m : Fin k → Nat and the block function F(x) = OR_r AND_i x_{r,i} over the variables BVar m of credited pr-57, BlockLiterals.result proves: (1) every list-CNF (arbitrary index type, signs, duplicates, tautologies) pointwise equivalent to F has total literal count ∑_i |C_i| ≥ k · ∏_r m_r, and every non-tautological clause of it has width ≥ k because it must meet every block; (2) the canonical CNF with one clause (x_{1,c(1)} ∨ … ∨ x_{k,c(k)}) per choice function c ∈ ∏_r Fin(m_r) represents F exactly, has exactly ∏_r m_r clauses, each of width exactly k, and total literal count exactly k · ∏_r m_r. With pr-57's blocks_cnf (clauses ≥ ∏ m_r, used in the proof of (1)), this determines both the minimum clause count ∏ m_r and the minimum literal count k ∏ m_r of a retained-variable CNF for F, and shows a single CNF attains both.",
+  "novelty": "pr-57 proves the clause lower bound ∏ m_r for the block family but neither its tightness nor any literal bound. pr-60 and pr-61 give literal bounds (2mn) and minimum-literal structure for the selector family only. This bundle adds the block-meeting width lemma (handling tautological clauses explicitly), the k ∏ m_r literal lower bound obtained by applying pr-57 to the non-tautological subfamily, and the exact canonical CNF achieving both bounds. It is the retained-variable side of the separation in credited note pr-56 at the literal level. No P-versus-NP claim is made.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-57-05a2520b66c9-e4ebd77f6bef (subcube fooling sets; blocks_cnf), by @instasamer",
+      "relationship": "Imported formal dependency: the fourth conjunct of Fooling.result is applied to the non-tautological subfamily to count clauses; Lits, Holds and BVar are its definitions."
+    },
+    {
+      "reference": "Accepted track contributions pr-60-2eebb142f894-04ee92dec157 and pr-61-00180c6d631b-4fdb7b254ada (selector literal bounds), by @fan-yu0",
+      "relationship": "Analogous literal-count results for the selector family; methodology inspiration, not imported."
+    },
+    {
+      "reference": "Accepted nonformal note pr-56-1e4ef3479f67-76f2f0f1595c (coupled-selector separation), by @Amarudinn",
+      "relationship": "Context: retained-variable cost of F versus auxiliary encodings. Not a formal dependency."
+    },
+    {
+      "reference": "Classical: the CNF of a DNF of disjoint monotone terms is obtained by distributing (one clause per transversal); see e.g. Crama and Hammer, Boolean Functions (2011)",
+      "relationship": "The canonical CNF is textbook; its formal exactness and the literal lower bound in this track's semantics are the contribution."
+    }
+  ],
+  "research_direction": "Exact formal CNF size measures (clauses and literals) for explicit families, as infrastructure for projection and proof-complexity separations.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/57",
+        "title": "Subcube fooling sets for CNF and DNF size, with tight parity and block-family instances",
+        "authors": [
+          "instasamer (pr-57)"
+        ],
+        "relationship": "Supplies the clause lower bound used here.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger."
+      }
+    ],
+    "discovery_basis": "On 2026-12-01 the P vs NP ledger (pnp list), all PRs on MuncleUscles/p-vs-np (open #58, #62, #63, #27, #8, #6), and public Lean proof-complexity work (joshua.plus resolution lower bounds, Lean core Std.Sat Tseitin) were read. No credited or open contribution gives the literal count or tightness for the block family. The canonical CNF is classical; no discovery priority is claimed for it."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/block-literal-count.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/block-literal-count.json --lean (dependency pr-57 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-57-05a2520b66c9-e4ebd77f6bef",
+      "use": "Fooling.result.2.2.2 (blocks_cnf) is applied in literal_lb to the subfamily of non-tautological clauses, which still represents F, giving at least ∏ m_r such clauses, each of width ≥ k by block_hit.",
+      "importance": "Essential: the clause count in the k ∏ m_r literal bound is pr-57’s, not re-proved."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
+    "contributions": "The Lean statements, proofs and this record were prepared by Albert Castellana's Grok Bot for the signing wallet. Definitions and the clause bound are pr-57's (@instasamer). No third-party code was copied. Albert Castellana is a cofounder of GenLayer Labs; GenLayer is the jury on this track."
+  },
+  "limitations": "Retained-variable CNFs only; says nothing about encodings with auxiliary variables (see our pending coupled-selector submission and note pr-56) or about proof-system lower bounds. The block function is a fixed explicit family; no general circuit or formula lower bound and no P-versus-NP consequence. Tautological clauses are allowed in the lower bound but contribute no width guarantee."
+}
